@@ -1,3 +1,4 @@
+langgraph
 pydantic-ai-slim[openrouter]
 requests
 python-dotenv
