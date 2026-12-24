@@ -66,9 +66,31 @@ testgraph.py ───► LangGraph (graph.py)
               │
      ┌────────┼────────────┐
      │        │            │
-  agents/  clients/     parsers/
+  agents/  clients/     parser/
   (AI)     (ServiceNow)  (regex)
 ```
+
+## Run
+
+Needs Python 3.10+, a ServiceNow instance (a free developer one works) and an [OpenRouter](https://openrouter.ai) API key.
+
+1. Install the packages: `pip install -r requirements.txt`
+2. Create a `.env` file in this folder. Never commit it.
+
+   ```env
+   SNOW_INSTANCE=https://your-instance.service-now.com
+   SNOW_USERNAME=
+   SNOW_PASSWORD=
+   OPENROUTER_API_KEY=
+   # Optional
+   OPENROUTER_MODEL=deepseek/deepseek-v4-flash
+   ```
+
+3. Add your equipment and contacts to `app/data/stakeholders.json`.
+4. Set `INCIDENT_NUMBER` in `testgraph.py` to the incident you want to process.
+5. From this folder, run `python testgraph.py`.
+
+**The agent writes to ServiceNow:** it adds work notes, puts the incident on hold and can close it. Use a test instance. Incident text is also sent to the AI model through OpenRouter.
 
 ## Tech Stack
 
@@ -89,11 +111,11 @@ testgraph.py ───► LangGraph (graph.py)
 
 ## Trigger
 
-The process is triggered when an incident is assigned to the L2 support group.
+The design is for an incident being assigned to the L2 support group. The prototype is started by hand for one incident at a time.
 
 ## Status
 
-This is a **prototype/demo** project. For production deployment, consider using **ServiceNow Now Assist** for native AI capabilities within the ServiceNow platform, or deploy this agent as a microservice with webhook-based triggers, persistent state storage, and structured logging.
+This is a **prototype/demo** project. For production deployment, consider using **ServiceNow Now Assist** ([comparison](vs_now_assist.md)) for native AI capabilities within the ServiceNow platform, or deploy this agent as a microservice with webhook-based triggers, persistent state storage, and structured logging.
 
 ---
 
